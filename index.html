@@ -245,7 +245,7 @@ function renderHome() {
   if (!PREVIEW && anyPub('ranks')) acts.push(cfg.published['決賽'] && cfg.published['決賽'].ranks
     ? `<a class="btn ghost" href="#ranks">名次公告<small>不用登入</small></a>`
     : `<a class="btn ghost" href="#ranks">決賽入圍名單<small>不用登入</small></a>`);
-  if (!PREVIEW && anyPub('detail')) acts.push(`<a class="btn ghost" href="#me">查詢我的成績<small>總分與評語</small></a>`);
+  if (!PREVIEW && anyPub('detail')) acts.push(`<a class="btn ghost" href="#me">查詢我的成績<small>總分、評語與影片</small></a>`);
   // 決賽專區獨佔一列；其餘按鈕兩兩一列，落單的撐滿
   if (cfg.finalsReady && cfg.profileOpen) acts[0] = acts[0].replace('class="btn ', 'class="btn wide ');
   const rest = acts.length - (cfg.finalsReady && cfg.profileOpen ? 1 : 0);
@@ -488,6 +488,7 @@ function resultCard(x, criteria, stage) {
       <div><div class="meta">平均總分</div><div class="stat">${fmt(x.total)}</div>${x.judges ? `<div class="meta small">${x.judges} 位評審平均</div>` : ''}</div>
     </div>
     ${x.items ? criteria.map(c => `<div class="kv"><span>${esc(c.name)}</span><span>${fmt(x.items[c.name])} / ${c.max}</span></div>`).join('') : ''}
+    ${x.video ? `<a class="btn gold full" style="margin-top:16px" href="${esc(x.video)}" target="_blank" rel="noopener">▶ 觀看我的初賽影片<small>Google 雲端硬碟，檔案較大請稍候</small></a>` : ''}
     <h2 style="margin-top:20px">評審評語</h2>
     ${x.comments.length ? x.comments.map(c => `<div class="kv" style="display:block"><div class="meta">${esc(c.judge)}</div><div style="white-space:pre-wrap">${esc(c.text)}</div></div>`).join('') : '<p class="meta">評審沒有留下評語</p>'}
   </div>`;
