@@ -588,6 +588,19 @@ function renderProfileForm(entry, okText = '', isNew = false) {
       </div>
     </div>`;
   };
+  // 讓選手自己點開確認檔案有沒有上傳成功
+  const fileRow = (label, url, cloud, song) => `<div style="padding:10px 0;border-top:1px solid var(--line)">
+      <div class="row" style="justify-content:space-between"><b>${label}</b>${url ? '<span class="chip ok">已收到</span>' : cloud ? '<span class="chip gold">已收到雲端連結</span>' : '<span class="chip">尚未上傳</span>'}</div>
+      ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">開啟${label}${song ? `（${esc(song)}）` : ''} ›</a>`
+        : cloud ? `<a href="${esc(cloud)}" target="_blank" rel="noopener">開啟你提供的連結 ›</a><p class="meta" style="margin:4px 0 0">主辦會代為下載，請保持連結可開啟</p>` : ''}
+    </div>`;
+  const filesCard = isNew ? '' : `<div class="card" id="files">
+      <h2>已收到的檔案</h2>
+      <p class="meta" style="margin:0 0 10px">點連結可確認內容；要更換請在下方重新選擇檔案後儲存。使用廠商伴唱帶的人不用上傳音檔。</p>
+      ${entry.advanced ? fileRow('決賽伴奏', entry.finalAudio, entry['決賽音檔雲端連結'], entry['決賽曲目']) : ''}
+      ${fileRow('初賽伴奏', entry.audio, entry['音檔雲端連結'], entry['歌名'])}
+      ${fileRow('照片', me === 2 ? entry.photo2 : entry.photo, '', '')}
+    </div>`;
   app.className = 'wrap';
   app.innerHTML = backLink() + `
     <div class="card" style="border-color:var(--gold-2)">
@@ -599,6 +612,7 @@ function renderProfileForm(entry, okText = '', isNew = false) {
       </div>`}
       ${okText ? `<p class="msg ok">${esc(okText)}</p>` : missing.length ? `<div class="banner" style="margin:12px 0 0">還缺：${missing.join('、')}</div>` : ''}
     </div>
+    ${filesCard}
     <form id="f">
       ${entry.advanced ? `<div class="card" style="border-color:var(--gold-2)">
         <h2>決賽曲目 <span class="chip gold">晉級者填寫</span></h2>
