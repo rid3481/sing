@@ -606,6 +606,8 @@ function renderProfileForm(entry, okText = '', isNew = false) {
         <select id="決賽語種">${langOptions(entry['決賽語種'])}</select>
         <label for="決賽原唱">原唱 <span class="opt">選填</span></label>
         <input id="決賽原唱" type="text" value="${v('決賽原唱')}">
+        <label for="決賽調Key">調 Key／速度 <span class="opt">選填，不用調整請留空</span></label>
+        <input id="決賽調Key" type="text" maxlength="60" placeholder="例如：降 2 Key、男調 Cm、速度 80" value="${v('決賽調Key')}">
         <label for="finalAudio">決賽自備伴奏音檔 <span class="opt">選填，${MAX_AUDIO_MB}MB 以內${entry.finalAudio ? '，已上傳，重新選擇會取代' : ''}</span></label>
         <input id="finalAudio" type="file" accept="${AUDIO_ACCEPT}">
         <p class="meta" style="margin:6px 0 0">${AUDIO_TIP}</p>
@@ -659,7 +661,7 @@ function renderProfileForm(entry, okText = '', isNew = false) {
     e.preventDefault();
     const data = {};
     ['社名', '歌名', '原唱', '歌手1本名', '歌手1身份', '歌手1稱謂', 'Email', '電話',
-      '歌手2本名', '歌手2身份', '歌手2稱謂', '歌手2Email', '歌手2電話', '初賽語種', '決賽曲目', '決賽原唱', '決賽語種', '音檔雲端連結', '決賽音檔雲端連結']
+      '歌手2本名', '歌手2身份', '歌手2稱謂', '歌手2Email', '歌手2電話', '初賽語種', '決賽曲目', '決賽原唱', '決賽語種', '決賽調Key', '音檔雲端連結', '決賽音檔雲端連結']
       .forEach(k => { const el = document.getElementById(k); if (el) data[k] = el.value.trim(); });
     if (data['歌手2本名'] && !data['歌手2身份']) { setMsg(m, '請選擇合唱者身份', 'err'); return; }
     if (data['歌名'] && !data['初賽語種']) { setMsg(m, '請選擇初賽曲目的語種', 'err'); return; }
